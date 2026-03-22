@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Un Regalo Especial 🌻</title>
+    <style>
+        :root {
+            --letter-love: 350px;
+            --letter: #fff9c4;
+            --gold: #fbc02d;
+        }
+
+        body {
+            background: radial-gradient(circle, #2c001e 0%, #000000 100%);
+            margin: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Georgia', serif;
+            overflow: hidden;
+        }
+
+        /* CONTENEDOR DE LA CARTA */
+        .carta-container {
+            position: relative;
+            width: 320px;
+            height: 200px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        /* EL SOBRE / CÓDIGO DE TU IMAGEN */
+        .Flores_Amarillas {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: var(--letter);
+            border: 4px solid var(--gold);
+            border-radius: 15px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            box-shadow: 0 10px 50px rgba(251, 192, 45, 0.4);
+            z-index: 10;
+            transition: transform 0.8s ease, opacity 0.5s;
+            text-align: center;
+            color: #5d4037;
+        }
+
+        /* LA FOTO Y EL MENSAJE OCULTO */
+        .contenido-oculto {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.5);
+            width: 280px;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            opacity: 0;
+            transition: all 0.8s ease;
+            z-index: 5;
+            box-shadow: 0 0 30px rgba(255,255,255,0.2);
+        }
+
+        .foto-regalo {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            background: #eee; /* Por si no hay foto aún */
+        }
+
+        /* ANIMACIÓN AL ABRIR */
+        .abierta .Flores_Amarillas {
+            transform: translateY(-150px) rotateX(20deg);
+            opacity: 0.2;
+            pointer-events: none;
+        }
+
+        .abierta .contenido-oculto {
+            opacity: 1;
+            transform: translate(-50%, -50%) scale(1.1);
+            z-index: 20;
+        }
+
+        /* PÉTALOS */
+        .petalo {
+            position: absolute;
+            background-color: #fdd835;
+            border-radius: 150% 0 150% 0;
+            pointer-events: none;
+            animation: caer 5s linear infinite;
+        }
+
+        @keyframes caer {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Música de fondo (Opcional: puedes cambiar el link) -->
+    <iframe id="musica" width="0" height="0" src="https://www.youtube.com/embed/dQw4w9WgXcQ?autoplay=1" frameborder="0" allow="autoplay"></iframe>
+
+    <div class="carta-container" id="carta" onclick="abrirRegalo()">
+        <!-- Parte del código original que pediste -->
+        <div class="Flores_Amarillas">
+            <span style="font-size: 50px;">🌻</span>
+            <h2 style="margin: 5px;">Toca para abrir</h2>
+            <p style="font-size: 0.9rem;">Un detalle para ti...</p>
+        </div>
+
+        <!-- Lo que aparece al abrir -->
+        <div class="contenido-oculto">
+            <img src="foto.jpg" alt="Tu Foto Aquí" class="foto-regalo">
+            <h3 style="color: #d4a017; margin: 0;">¡Sorpresa!</h3>
+            <p style="color: #555; font-size: 0.9rem;">
+                Hoy te regalo estas flores que nunca se marchitan. <br>
+                <b>¡Te quiero mucho!</b>
+            </p>
+        </div>
+    </div>
+
+    <script>
+        function abrirRegalo() {
+            document.getElementById('carta').classList.toggle('abierta');
+        }
+
+        function crearPetalo() {
+            const petalo = document.createElement('div');
+            petalo.classList.add('petalo');
+            const size = Math.random() * 15 + 10 + 'px';
+            petalo.style.width = size;
+            petalo.style.height = size;
+            petalo.style.left = Math.random() * 100 + 'vw';
+            petalo.style.animationDuration = Math.random() * 3 + 2 + 's';
+            document.body.appendChild(petalo);
+            setTimeout(() => petalo.remove(), 5000);
+        }
+
+        setInterval(crearPetalo, 200);
+    </script>
+</body>
+</html>
